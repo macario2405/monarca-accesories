@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monarca Accesories | Catálogo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;700&display=swap">
+<meta name="description" content="Monarca Accesories: accesorios y bisutería. Mira el catálogo y haz tu pedido por WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monarca Accesories">
+<meta property="og:title" content="Monarca Accesories">
+<meta property="og:description" content="Accesorios y bisutería. Mira el catálogo y haz tu pedido por WhatsApp.">
+<meta property="og:url" content="https://TU-USUARIO.github.io/">
+<meta property="og:image" content="https://TU-USUARIO.github.io/monarca-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FF5500'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23EDE0CC'%3EM%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --naranja:#FF5500; --crema:#EDE0CC; --cafe:#993608; --tinta:#2b1306;
+  --fondo:var(--crema); --texto:var(--tinta); --suave:#6e4a31; --borde:var(--cafe);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--fondo);color:var(--texto);font-family:"Roc Grotesk","Hanken Grotesk","Helvetica Neue",Arial,sans-serif;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:1500px;margin:0 auto;padding:24px 20px 60px}
+.cabecera{background:var(--naranja);color:var(--crema);padding:30px 20px}
+.cabecera div{max-width:1500px;margin:0 auto}
+h1{font-size:clamp(2.2rem,7vw,3.6rem);font-weight:700;letter-spacing:.01em;margin:0;line-height:1}
+.cabecera p{margin:8px 0 0;font-size:1rem;letter-spacing:.12em;color:var(--tinta);font-weight:700}
+.barra{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-bottom:22px;font-size:.9rem}
+.barra label{display:flex;align-items:center;gap:8px;font-weight:600}
+select{font:inherit;font-weight:400;background:var(--fondo);color:var(--texto);border:1px solid var(--borde);padding:6px 8px}
+.barra .fin{margin-left:auto;display:flex;gap:28px;align-items:center}
+.grilla{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:1000px){.grilla{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grilla{grid-template-columns:repeat(2,1fr)}.barra .fin{margin-left:0}}
+.card{text-align:center;display:flex;flex-direction:column}
+.foto{position:relative;aspect-ratio:1/1;border:2px solid var(--borde);overflow:hidden;background:#eee;margin-bottom:14px}
+.foto img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.sinfoto{width:100%;height:100%;display:grid;place-items:center;color:#777;font-size:.85rem;padding:12px}
+.chip{position:absolute;top:12px;left:12px;background:var(--crema);color:var(--cafe);border:1px solid var(--cafe);border-radius:999px;
+  padding:5px 14px;font-size:.8rem;font-weight:600}
+.chip.oferta{background:var(--naranja);color:var(--tinta);border-color:var(--naranja)}
+.nombre{font-size:.9rem;text-transform:uppercase;margin:0 8px 4px;letter-spacing:.02em}
+.cat{font-size:.72rem;letter-spacing:.08em;color:var(--suave);text-transform:uppercase;margin:0 0 8px}
+.precio{font-weight:700;margin:0 0 12px}
+.precio s{font-weight:400;color:var(--suave);margin-right:8px}
+.precio .of{color:var(--cafe)}
+.btn{margin:auto auto 0;display:inline-block;padding:10px 18px;font-weight:700;font-size:.92rem;letter-spacing:.03em;
+  background:var(--cafe);color:var(--crema);text-decoration:none}
+.btn:hover,.btn:focus-visible{background:var(--naranja);color:var(--tinta);outline:2px solid var(--cafe);outline-offset:2px}
+.btn.off{background:transparent;color:var(--suave);font-weight:600;pointer-events:none}
+.vacio{padding:60px 0;text-align:center;color:var(--suave)}
+.aviso{font-size:.85rem;color:var(--suave);margin:0 0 16px}
+</style>
+</head>
+<body>
+<header class="cabecera"><div><h1>MONARCA</h1><p>ACCESORIES</p></div></header>
+<main>
+
+  <div class="barra">
+    <label>Filtrar:
+      <select id="fEstado" aria-label="Disponibilidad">
+        <option value="">Disponibilidad</option>
+        <option value="disponible">Disponible</option>
+        <option value="oferta">En oferta</option>
+        <option value="agotado">Agotado</option>
+      </select>
+    </label>
+    <select id="fCat" aria-label="Categoría"><option value="">Categoría</option></select>
+    <select id="fPrecio" aria-label="Precio">
+      <option value="">Precio</option>
+      <option value="0-5">Hasta $5</option>
+      <option value="5-10">$5 a $10</option>
+      <option value="10-9999">Más de $10</option>
+    </select>
+    <div class="fin">
+      <label>Ordenar por:
+        <select id="orden">
+          <option value="">Destacados</option>
+          <option value="asc">Precio: menor a mayor</option>
+          <option value="desc">Precio: mayor a menor</option>
+          <option value="az">Nombre A-Z</option>
+        </select>
+      </label>
+      <span id="conteo"></span>
+    </div>
+  </div>
+
+  <p class="aviso" id="aviso" hidden></p>
+  <div class="grilla" id="grilla"></div>
+</main>
+
+<script>
+/* ====== CONFIGURA ESTO ====== */
+const CONFIG = {
+  // Link CSV de tu Google Sheet (Archivo > Compartir > Publicar en la web > CSV)
+  SHEET_CSV: "<iframe src="https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1dPZRDbIWyqeSVQt6Jqaq3DJkCpKEDvKSdVcRGoJt_yUAr61yOLKG3Zbs-LFG74WWEsb1NTxIRpFj/pubhtml?gid=376859756&amp;single=true&amp;widget=true&amp;headers=false"></iframe>",
+  WHATSAPP: "584125791044",   // país + número, sin + ni espacios
+  MONEDA: "$"
+};
+/* ============================ */
+
+/* Datos de ejemplo: se usan solo mientras SHEET_CSV está vacío */
+const DEMO = [
+  {nombre:"Aretes Luna",categoria:"Aretes",foto:"",precio:"4",precio_oferta:"",estado:"disponible",visible:"si"},
+  {nombre:"Collar Estrella",categoria:"Collares",foto:"",precio:"8",precio_oferta:"6",estado:"oferta",visible:"si"},
+  {nombre:"Pulsera Perlas",categoria:"Pulseras",foto:"",precio:"7",precio_oferta:"",estado:"agotado",visible:"si"},
+  {nombre:"Anillo Mariposa",categoria:"Anillos",foto:"",precio:"5",precio_oferta:"",estado:"disponible",visible:"si"}
+];
+
+let productos = [];
+const $ = id => document.getElementById(id);
+
+function parseCSV(t){
+  const filas=[]; let f=[],c="",q=false;
+  for(let i=0;i<t.length;i++){
+    const ch=t[i];
+    if(q){ if(ch=='"'&&t[i+1]=='"'){c+='"';i++} else if(ch=='"'){q=false} else c+=ch }
+    else if(ch=='"') q=true;
+    else if(ch==","){f.push(c);c=""}
+    else if(ch=="\n"){f.push(c);filas.push(f);f=[];c=""}
+    else if(ch!="\r") c+=ch;
+  }
+  if(c||f.length){f.push(c);filas.push(f)}
+  const [cab,...resto]=filas;
+  const k=cab.map(x=>x.trim().toLowerCase());
+  return resto.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(k.map((n,i)=>[n,(r[i]||"").trim()])));
+}
+
+async function cargar(){
+  if(!CONFIG.SHEET_CSV){
+    productos = DEMO;
+    $("aviso").hidden=false;
+    $("aviso").textContent="Vista de ejemplo: conecta tu Google Sheet en CONFIG.SHEET_CSV para ver tus productos.";
+  } else {
+    try{
+      const r = await fetch(CONFIG.SHEET_CSV,{cache:"no-store"});
+      productos = parseCSV(await r.text());
+    }catch(e){
+      $("grilla").innerHTML='<p class="vacio">No se pudo cargar el catálogo. Intenta de nuevo en unos minutos.</p>';
+      return;
+    }
+  }
+  productos = productos.filter(p=>(p.visible||"si").toLowerCase()!=="no" && p.nombre);
+  const cats=[...new Set(productos.map(p=>p.categoria).filter(Boolean))].sort();
+  $("fCat").innerHTML='<option value="">Categoría</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+  pintar();
+}
+
+const esc = s => String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const num = v => parseFloat(String(v).replace(",","."))||0;
+const dinero = n => CONFIG.MONEDA+n.toFixed(2);
+const estado = p => {
+  const e=(p.estado||"disponible").toLowerCase();
+  if(e.includes("agot")) return "agotado";
+  if(e.includes("ofert") && num(p.precio_oferta)>0) return "oferta";
+  return "disponible";
+};
+const actual = p => estado(p)==="oferta" ? num(p.precio_oferta) : num(p.precio);
+
+function pintar(){
+  let l = productos.slice();
+  const fe=$("fEstado").value, fc=$("fCat").value, fp=$("fPrecio").value, o=$("orden").value;
+  if(fe) l=l.filter(p=>estado(p)===fe);
+  if(fc) l=l.filter(p=>p.categoria===fc);
+  if(fp){ const [a,b]=fp.split("-").map(Number); l=l.filter(p=>actual(p)>=a && actual(p)<=b) }
+  if(o==="asc") l.sort((a,b)=>actual(a)-actual(b));
+  if(o==="desc") l.sort((a,b)=>actual(b)-actual(a));
+  if(o==="az") l.sort((a,b)=>a.nombre.localeCompare(b.nombre));
+  $("conteo").textContent = l.length+" productos";
+  if(!l.length){ $("grilla").innerHTML='<p class="vacio">No hay productos con estos filtros.</p>'; return }
+  $("grilla").innerHTML = l.map(p=>{
+    const e=estado(p);
+    const foto = p.foto
+      ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`
+      : `<div class="sinfoto">${esc(p.nombre)}</div>`;
+    const chip = e==="agotado" ? '<span class="chip">Agotado</span>' : e==="oferta" ? '<span class="chip oferta">Oferta</span>' : "";
+    const precio = e==="oferta"
+      ? `<s>${dinero(num(p.precio))}</s><span class="of">${dinero(num(p.precio_oferta))}</span>`
+      : dinero(num(p.precio));
+    const msg = encodeURIComponent(`Hola Monarca, quiero pedir: ${p.nombre} (${dinero(actual(p))})`);
+    const btn = e==="agotado"
+      ? '<span class="btn off">Agotado</span>'
+      : `<a class="btn" href="https://wa.me/${CONFIG.WHATSAPP}?text=${msg}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`;
+    return `<article class="card"><div class="foto">${foto}${chip}</div>
+      <h2 class="nombre">${esc(p.nombre)}</h2><p class="cat">${esc(p.categoria||"")}</p>
+      <p class="precio">${precio}</p>${btn}</article>`;
+  }).join("");
+}
+
+["fEstado","fCat","fPrecio","orden"].forEach(id=>$(id).addEventListener("change",pintar));
+cargar();
+</script>
+</body>
+</html>
