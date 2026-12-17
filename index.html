@@ -111,7 +111,12 @@ select{font:inherit;font-weight:400;background:var(--fondo);color:var(--texto);b
   <p class="aviso" id="aviso" hidden></p>
   <div class="grilla" id="grilla"></div>
 </main>
-
+<div class="modal" id="modal" aria-hidden="true">
+  <button class="cerrar" id="mCerrar" aria-label="Cerrar">&times;</button>
+  <button class="flecha izq" id="mIzq" aria-label="Anterior">&#8249;</button>
+  <img id="mImg" alt="">
+  <button class="flecha der" id="mDer" aria-label="Siguiente">&#8250;</button>
+</div>
 <script>
 /* ====== CONFIGURA ESTO ====== */
 const CONFIG = {
@@ -180,6 +185,29 @@ const estado = p => {
 };
 const actual = p => estado(p)==="oferta" ? num(p.precio_oferta) : num(p.precio);
 
+let mFotos=[], mIdx=0;
+const getFotos = p => String(p.foto||"").split("|").map(x=>x.trim()).filter(Boolean);
+
+function cambiarSlide(el, dir){
+  const urls = JSON.parse(el.dataset.fotos);
+  let i = (parseInt(el.dataset.idx,10) + dir + urls.length) % urls.length;
+  el.dataset.idx = i;
+  el.querySelector("img").src = urls[i];
+  el.querySelectorAll(".puntos span").forEach((s,n)=>s.classList.toggle("on", n===i));
+}
+
+function abrirModal(urls, idx){
+  mFotos = urls; mIdx = idx;
+  $("mImg").src = mFotos[mIdx];
+  $("mIzq").style.display = $("mDer").style.display = mFotos.length>1 ? "grid" : "none";
+  $("modal").classList.add("abierto");
+}
+
+$("mCerrar").onclick = () => $("modal").classList.remove("abierto");
+$("modal").onclick = e => { if(e.target===$("modal")) $("modal").classList.remove("abierto"); };
+$("mIzq").onclick = e => { e.stopPropagation(); mIdx=(mIdx-1+mFotos.length)%mFotos.length; $("mImg").src=mFotos[mIdx]; };
+$("mDer").onclick = e => { e.stopPropagation(); mIdx=(mIdx+1)%mFotos.length; $("mImg").src=mFotos[mIdx]; };
+
 function pintar(){
   let l = productos.slice();
   const fe=$("fEstado").value, fc=$("fCat").value, fp=$("fPrecio").value, o=$("orden").value;
@@ -192,10 +220,15 @@ function pintar(){
   $("conteo").textContent = l.length+" productos";
   if(!l.length){ $("grilla").innerHTML='<p class="vacio">No hay productos con estos filtros.</p>'; return }
   $("grilla").innerHTML = l.map(p=>{
-    const e=estado(p);
-    const foto = p.foto
-      ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy">`
+    const e=estado(p), urls=getFotos(p), multi=urls.length>1;
+    const dataAttr = urls.length ? `data-fotos='${esc(JSON.stringify(urls))}' data-idx="0"` : "";
+    const foto = urls.length
+      ? `<img src="${esc(urls[0])}" alt="${esc(p.nombre)}" loading="lazy">`
       : `<div class="sinfoto">${esc(p.nombre)}</div>`;
+    const controles = multi
+      ? `<button class="flecha izq" type="button" aria-label="Anterior">&#8249;</button>
+         <button class="flecha der" type="button" aria-label="Siguiente">&#8250;</button>
+         <div class="puntos">${urls.map((_,n)=>`<span class="${n===0?"on":""}"></span>`).join("")}</div>` : "";
     const chip = e==="agotado" ? '<span class="chip">Agotado</span>' : e==="oferta" ? '<span class="chip oferta">Oferta</span>' : "";
     const precio = e==="oferta"
       ? `<s>${dinero(num(p.precio))}</s><span class="of">${dinero(num(p.precio_oferta))}</span>`
@@ -204,11 +237,19 @@ function pintar(){
     const btn = e==="agotado"
       ? '<span class="btn off">Agotado</span>'
       : `<a class="btn" href="https://wa.me/${CONFIG.WHATSAPP}?text=${msg}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`;
-    return `<article class="card"><div class="foto">${foto}${chip}</div>
+    return `<article class="card"><div class="foto" ${dataAttr}>${foto}${chip}${controles}</div>
       <h2 class="nombre">${esc(p.nombre)}</h2><p class="cat">${esc(p.categoria||"")}</p>
       <p class="precio">${precio}</p>${btn}</article>`;
   }).join("");
 }
+
+$("grilla").addEventListener("click", e=>{
+  const caja = e.target.closest(".foto");
+  if(!caja || !caja.dataset.fotos) return;
+  if(e.target.classList.contains("izq")){ e.stopPropagation(); cambiarSlide(caja,-1); return; }
+  if(e.target.classList.contains("der")){ e.stopPropagation(); cambiarSlide(caja,1); return; }
+  abrirModal(JSON.parse(caja.dataset.fotos), parseInt(caja.dataset.idx,10));
+});
 
 ["fEstado","fCat","fPrecio","orden"].forEach(id=>$(id).addEventListener("change",pintar));
 cargar();
