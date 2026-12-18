@@ -140,6 +140,38 @@ select{font:inherit;font-weight:400;background:var(--papel);color:var(--tinta);b
 .enviar:hover,.enviar:focus-visible{background:var(--naranja);color:var(--tinta);outline:none}
 .enviar[aria-disabled="true"]{opacity:.45;pointer-events:none}
 .vaciar{display:block;margin:10px auto 0;background:transparent;border:0;color:var(--suave);font-size:.78rem;text-decoration:underline}
+/* ===== Una sola columna: un producto debajo del otro ===== */
+.grilla{
+  grid-template-columns:1fr !important;
+  gap:24px !important;
+  max-width:980px;
+  margin:0 auto;
+}
+
+/* PC: foto a la izquierda, información a la derecha */
+.card{
+  display:grid;
+  grid-template-columns:minmax(260px,42%) 1fr;
+}
+.foto{align-self:start}
+.cuerpo{padding:24px 26px 22px;gap:14px}
+.nombre{font-size:1.7rem}
+.precio{font-size:1.15rem;padding:8px 14px}
+.desc{font-size:.92rem}
+.mini{width:54px;height:66px}
+.guardar{padding:10px 20px;font-size:.8rem}
+
+/* Teléfono: foto arriba, información abajo, también uno debajo del otro */
+@media(max-width:700px){
+  .grilla{gap:18px !important}
+  .card{display:flex;flex-direction:column}
+  .cuerpo{padding:14px 14px 16px;gap:10px}
+  .nombre{font-size:1.15rem}
+  .precio{font-size:.95rem;padding:6px 10px}
+  .desc{font-size:.85rem}
+  .mini{width:44px;height:54px}
+  .guardar{padding:8px 16px;font-size:.74rem}
+}
 </style>
 </head>
 <body>
